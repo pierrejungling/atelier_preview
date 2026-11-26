@@ -73,6 +73,9 @@ for kind, point, cls in [("Thumbnail", "com.apple.quicklook.thumbnail", "Thumbna
 run(*swiftc, os.path.join(ROOT, "Host", "main.swift"), "-o", os.path.join(APP, "Contents", "MacOS", "AtelierPreviewHost"))
 info = base("Atelier Preview", ID, "AtelierPreviewHost", "APPL")
 info["LSUIElement"] = True
+info["CFBundleIconFile"] = "AppIcon"
+os.makedirs(os.path.join(APP, "Contents", "Resources"))
+shutil.copyfile(os.path.join(ROOT, "Host", "AppIcon.icns"), os.path.join(APP, "Contents", "Resources", "AppIcon.icns"))
 # Types « importés » : si le logiciel propriétaire du format en déclare un, le sien reste prioritaire.
 # Aucun CFBundleDocumentTypes : l'application ne se propose pour ouvrir aucun fichier.
 info["UTImportedTypeDeclarations"] = [

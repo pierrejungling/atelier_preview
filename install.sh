@@ -1,5 +1,5 @@
 #!/bin/bash
-# Construit Atelier Preview et l'installe pour l'utilisateur courant (~/Applications).
+# Construit Atelier Preview et l'installe dans le dossier Applications.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -9,14 +9,13 @@ if ! xcode-select -p >/dev/null 2>&1; then
 fi
 
 BUILD="$HOME/Library/Caches/atelier-preview-build"
-APP="$HOME/Applications/Atelier Preview.app"
+APP="/Applications/Atelier Preview.app"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
 python3 build.py
 
-mkdir -p "$HOME/Applications"
-# Ancien nom de l'application : on la retire pour éviter des extensions en double.
-for old in "$HOME/Applications/Apercu Atelier.app" "$APP"; do
+# Anciens nom et emplacement de l'application : on les retire pour éviter des extensions en double.
+for old in "$HOME/Applications/Apercu Atelier.app" "$HOME/Applications/Atelier Preview.app" "$APP"; do
   if [ -d "$old" ]; then "$LSREGISTER" -u "$old" || true; rm -rf "$old"; fi
 done
 

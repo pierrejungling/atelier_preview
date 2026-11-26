@@ -44,7 +44,7 @@ cd Atelier_Preview && ./install.sh
 
 4. Relancer le Finder (Option + clic droit sur son icône dans le Dock, « Relancer »). Sans cela, les anciennes icônes peuvent rester.
 
-L'application est installée dans `~/Applications`. Elle est compilée sur place et signée localement.
+L'application est installée dans le dossier `Applications` du Mac (il faut un compte administrateur). Elle est compilée sur place et signée localement.
 
 ### Si rien ne s'affiche
 
@@ -87,7 +87,7 @@ git pull && ./install.sh
 | `Sources/GCode.swift` | trajectoires et vignettes G-code |
 | `Sources/Embedded.swift` | images intégrées : 3MF, LightBurn, DWG, EPS, CDR |
 | `Extensions/` | vignettes, aperçu 2D, aperçu 3D |
-| `Host/` | petite application qui porte les extensions |
+| `Host/` | petite application qui porte les extensions, et son icône (`AppIcon.icns`, composée dans `icon/icon.html`, régénérée par `python3 Host/icon/make.py` avec Chrome et la police Timeless) |
 | `build.py` | construction avec `swiftc`, sans projet Xcode |
 
 La construction se fait dans `~/Library/Caches`, car dans un dossier synchronisé (Documents sur iCloud) macOS ajoute des attributs que la signature refuse.
