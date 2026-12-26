@@ -7,6 +7,7 @@ func loadContent(_ url: URL, vector: Bool = false) -> Content? {
     switch url.pathExtension.lowercased() {
     case "dxf": return readDXF(data)
     case "3mf": return read3MF(data)
+    case "glb": return readGLB(data)
     case "lbrn", "lbrn2":
         let saved = readLightBurn(data)
         guard vector, let drawing = readLightBurnVector(data) else { return saved }
@@ -17,6 +18,11 @@ func loadContent(_ url: URL, vector: Bool = false) -> Content? {
     case "dwg": return readDWG(data)
     case "eps": return readEPS(data)
     case "cdr": return readCDR(data)
+    case "pes", "pec": return readPES(data)
+    case "dst": return readDST(data)
+    case "exp": return readEXP(data)
+    case "jef": return readJEF(data)
+    case "vp3": return readVP3(data)
     default: return nil
     }
 }

@@ -2,7 +2,7 @@ import AppKit
 import SceneKit
 import QuickLookUI
 
-/// Barre espace sur un 3MF : modèle à faire tourner (glisser), zoomer et déplacer.
+/// Barre espace sur un 3MF ou un GLB : modèle à faire tourner (glisser), zoomer et déplacer.
 @objc(Preview3DController)
 final class Preview3DController: NSViewController, QLPreviewingController {
     override func loadView() {
@@ -21,6 +21,7 @@ final class Preview3DController: NSViewController, QLPreviewingController {
     func preparePreviewOfFile(at url: URL) async throws {
         let loaded: (SCNScene?, CGImage?) = await Task.detached(priority: .userInitiated) {
             guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return (nil, nil) }
+            if url.pathExtension.lowercased() == "glb" { return (MeshGLB(data)?.scene(), nil) }
             if let mesh = Mesh3MF(data) { return (mesh.scene(), nil) }
             // Sans géométrie lisible : l'image du plateau.
             if case .image(let img)? = read3MF(data) { return (nil, img) }

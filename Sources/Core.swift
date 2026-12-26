@@ -9,6 +9,8 @@ struct Shape {
     var path: CGPath
     var color: UInt32 = 0x1d1d1f
     var filled = false
+    /// Épaisseur en unités du dessin (fil de broderie) ; sinon un trait fin à l'écran.
+    var width: CGFloat? = nil
 }
 
 /// Une image placée dans un dessin.
@@ -25,24 +27,28 @@ struct Label {
     var angle: CGFloat = 0
 }
 
-enum Content {
+indirect enum Content {
     case image(CGImage)
     case drawing(shapes: [Shape], labels: [Label], pictures: [Picture], bounds: CGRect)
+    case onFabric(UInt32, Content)
 
     var size: CGSize {
         switch self {
         case .image(let i): return CGSize(width: i.width, height: i.height)
         case .drawing(_, _, _, let b): return b.size
+        case .onFabric(_, let c): return c.size
         }
     }
 
     /// Dessine le contenu ajusté et centré dans `rect`.
-    func draw(in ctx: CGContext, rect: CGRect) {
+    func draw(in ctx: CGContext, rect: CGRect, background: UInt32 = 0xffffff) {
         ctx.saveGState()
         defer { ctx.restoreGState() }
-        ctx.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+        ctx.setFillColor(cg(background))
         ctx.fill(rect)
         switch self {
+        case .onFabric(let fabric, let c):
+            c.draw(in: ctx, rect: rect, background: fabric)
         case .image(let img):
             let s = min(rect.width / CGFloat(img.width), rect.height / CGFloat(img.height))
             let w = CGFloat(img.width) * s, h = CGFloat(img.height) * s
@@ -55,7 +61,8 @@ enum Content {
             var t = CGAffineTransform(translationX: inner.midX, y: inner.midY)
                 .scaledBy(x: s, y: s).translatedBy(x: -b.midX, y: -b.midY)
             ctx.clip(to: rect)
-            ctx.setLineWidth(max(0.5, min(1.4, min(rect.width, rect.height) / 500)))
+            let thin = max(0.5, min(1.4, min(rect.width, rect.height) / 500))
+            ctx.setLineWidth(thin)
             ctx.setLineJoin(.round)
             ctx.setLineCap(.round)
             for pic in pictures {
@@ -72,6 +79,7 @@ enum Content {
                     ctx.fillPath(using: .evenOdd)
                 } else {
                     ctx.setStrokeColor(cg(sh.color))
+                    ctx.setLineWidth(sh.width.map { $0 * s } ?? thin)
                     ctx.strokePath()
                 }
             }

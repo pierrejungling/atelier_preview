@@ -13,13 +13,20 @@ VERSION = "1.0"
 OWN = {
     "dxf": ("Dessin DXF", ["dxf"]),
     "3mf": ("Modele 3MF", ["3mf"]),
+    "glb": ("Modele 3D glTF", ["glb"]),
     "lbrn": ("Projet LightBurn", ["lbrn", "lbrn2"]),
     "lbart": ("Bibliotheque LightBurn", ["lbart"]),
     "gcode": ("G-code", ["gcode", "gc", "nc", "ngc"]),
     "dwg": ("Dessin DWG", ["dwg"]),
+    "pes": ("Broderie PES", ["pes", "pec"]),
+    "dst": ("Broderie DST", ["dst"]),
+    "exp": ("Broderie EXP", ["exp"]),
+    "jef": ("Broderie JEF", ["jef"]),
+    "vp3": ("Broderie VP3", ["vp3"]),
 }
 # Identifiants déjà définis ailleurs. SVG, STL, AI et PDF ne sont volontairement pas listés.
-OTHERS = ["com.bambulab.3mf", "com.adobe.encapsulated-postscript", "com.apple.disk-image-cdr"]
+OTHERS = ["com.bambulab.3mf", "org.khronos.glb", "com.adobe.encapsulated-postscript", "com.apple.disk-image-cdr",
+          "com.apple.symbol-export"]  # .exp : ce type d'Xcode passe devant la broderie EXP
 TYPES = [f"{ID}.{k}" for k in OWN] + OTHERS
 
 def plist(path, data):
@@ -43,8 +50,8 @@ swiftc = ["swiftc", "-O", "-target", f"{platform.machine()}-apple-macosx14.0"]
 ent = os.path.join(BUILD, "sandbox.entitlements")
 plist(ent, {"com.apple.security.app-sandbox": True})
 
-# Les 3MF ont leur propre aperçu : une vraie vue 3D.
-TYPES_3D = ["com.bambulab.3mf", f"{ID}.3mf"]
+# Les 3MF et les GLB ont leur propre aperçu : une vraie vue 3D.
+TYPES_3D = ["com.bambulab.3mf", f"{ID}.3mf", f"{ID}.glb", "org.khronos.glb"]
 
 for kind, point, cls in [("Thumbnail", "com.apple.quicklook.thumbnail", "ThumbnailProvider"),
                          ("Preview", "com.apple.quicklook.preview", "PreviewProvider"),
