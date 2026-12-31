@@ -159,5 +159,6 @@ L'application est créée dans `~/Library/Caches/atelier-preview-build` (dossier
 ## Pièges et limites
 
 - Si un logiciel installé déclare son propre type pour l'une de ces extensions, le sien reste prioritaire et l'aperçu d'Atelier Preview peut ne pas être appelé pour ces fichiers. Seuls les types Bambu (3MF) et Khronos (GLB) sont pris en charge en plus.
+- La pile d'un dossier dans le Dock peut garder l'icône de l'app par défaut (par exemple Inkscape pour un SVG) pour un fichier tout juste enregistré, alors que le Finder montre déjà sa vignette. Elle se met à jour au prochain changement dans le dossier. Vu avec un SVG, que macOS gère sans Atelier Preview.
 - Après une mise à jour, d'anciennes icônes peuvent rester tant que le Finder n'est pas relancé et le cache Quick Look vidé.
 - Les rendus sont des aperçus : ils ne remplacent pas le contrôle dans le logiciel d'origine avant de graver ou d'imprimer.
